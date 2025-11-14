@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои обращения - Трекер обращений</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Мои обращения</h1>
+            <div class="header-actions">
+                <span id="username-display"></span>
+                <button id="logout-btn" class="btn btn-secondary">Выход</button>
+            </div>
+        </header>
+
+        <div class="toolbar">
+            <button id="create-task-btn" class="btn btn-primary">Создать обращение</button>
+            
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Поиск...">
+                <select id="status-filter">
+                    <option value="">Все статусы</option>
+                </select>
+                <select id="sort-select">
+                    <option value="created_at-DESC">Дата создания (новые)</option>
+                    <option value="created_at-ASC">Дата создания (старые)</option>
+                    <option value="updated_at-DESC">Дата изменения (новые)</option>
+                    <option value="updated_at-ASC">Дата изменения (старые)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table id="tasks-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>Статус</th>
+                        <th>Дата создания</th>
+                        <th>Дата изменения</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="tasks-tbody">
+                    <!-- Задачи будут загружены через AJAX -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Модальное окно создания задачи -->
+    <div id="create-task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Создать обращение</h2>
+            <form id="create-task-form">
+                <div class="form-group">
+                    <label for="task-title">Название</label>
+                    <input type="text" id="task-title" name="title" required>
+                </div>
+                <div class="form-group">
+                    <label for="task-description">Описание</label>
+                    <textarea id="task-description" name="description" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Создать</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Модальное окно просмотра задачи -->
+    <div id="view-task-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Обращение #<span id="view-task-id"></span></h2>
+            <div id="view-task-content">
+                <!-- Содержимое будет загружено через AJAX -->
+            </div>
+            
+            <h3>Комментарии</h3>
+            <div id="comments-list">
+                <!-- Комментарии будут загружены через AJAX -->
+            </div>
+            
+            <form id="add-comment-form">
+                <div class="form-group">
+                    <textarea id="comment-text" placeholder="Добавить комментарий..." rows="3" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Отправить</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/client.js"></script>
+</body>
+</html>
+
